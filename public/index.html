@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Early Warning System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">Risk command center</div>
+          <div>
+            <h1>Early Warning System</h1>
+            <p>Intelligent fraud and risk monitoring</p>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="/" class="topnav-link active">Dashboard</a>
+          <a href="/alerts.html" class="topnav-link">Alerts</a>
+          <a href="/watchlist.html" class="topnav-link">Watchlist</a>
+        </nav>
+        <div class="topbar-actions">
+          <span id="userNameDisplay" class="user-name-display"></span>
+          <button id="logoutBtn" class="ghost-btn hidden">Logout</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="heroSection">
+          <div class="hero-copy">
+            <span class="eyebrow">Enterprise-grade financial intelligence</span>
+            <h2>Stay ahead of suspicious activity with a refined command center.</h2>
+            <p>
+              Review customer profiles, upload transaction data, and surface high-risk signals in a calm,
+              sophisticated workspace designed for modern risk teams.
+            </p>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <strong id="statCustomers">0</strong>
+                <span>Tracked accounts</span>
+              </div>
+              <div class="stat-card">
+                <strong id="statAlerts">0</strong>
+                <span>High-risk flags</span>
+              </div>
+              <div class="stat-card">
+                <strong id="statCoverage">24/7</strong>
+                <span>Monitoring coverage</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-card" id="authCard">
+            <div class="card-switch">
+              <button class="switch-btn active" data-form="login" type="button">Login</button>
+              <button class="switch-btn" data-form="register" type="button">Register</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+              <h3>Welcome back</h3>
+              <label>
+                Username
+                <input type="text" name="username" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" required />
+              </label>
+              <button type="submit" class="primary-btn">Sign in</button>
+              <p class="form-note">Use your employee credentials to access the dashboard.</p>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden">
+              <h3>Create an account</h3>
+              <label>
+                Employee ID
+                <input type="text" name="employeeId" required />
+              </label>
+              <label>
+                Full name
+                <input type="text" name="name" required />
+              </label>
+              <label>
+                Username
+                <input type="text" name="username" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" required />
+              </label>
+              <label>
+                Role
+                <select name="role">
+                  <option value="employee">Employee</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <button type="submit" class="primary-btn">Register</button>
+            </form>
+            <div id="authFeedback" class="feedback"></div>
+          </div>
+        </section>
+
+        <section class="dashboard hidden" id="dashboardSection">
+          <div class="dashboard-grid">
+            <div class="panel overview-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Operations overview</p>
+                  <h3>Financial risk command center</h3>
+                </div>
+              </div>
+              <div class="metric-grid">
+                <article class="metric-card accent-blue">
+                  <span>Customers monitored</span>
+                  <strong id="metricCustomers">0</strong>
+                </article>
+                <article class="metric-card accent-amber">
+                  <span>Pending risk signals</span>
+                  <strong id="metricAlerts">0</strong>
+                </article>
+                <article class="metric-card accent-green">
+                  <span>Latest upload status</span>
+                  <strong id="metricUpload">Ready</strong>
+                </article>
+              </div>
+            </div>
+
+            <div class="panel upload-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Security workflow</p>
+                  <h3>Upload transaction data</h3>
+                </div>
+              </div>
+              <form id="uploadForm" class="stacked-form">
+                <label class="file-label">
+                  <span>Choose CSV file</span>
+                  <input type="file" name="file" accept=".csv" required />
+                </label>
+                <button type="submit" class="primary-btn">Process file</button>
+              </form>
+              <div id="uploadFeedback" class="feedback"></div>
+            </div>
+
+            <div class="panel customer-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Customer management</p>
+                  <h3>Add a customer profile</h3>
+                </div>
+              </div>
+              <form id="customerForm" class="stacked-form">
+                <div class="form-grid">
+                  <label>
+                    Customer ID
+                    <input type="text" name="customerId" required />
+                  </label>
+                  <label>
+                    Name
+                    <input type="text" name="name" required />
+                  </label>
+                  <label>
+                    Account number
+                    <input type="number" name="accountNumber" required />
+                  </label>
+                  <label>
+                    Phone number
+                    <input type="number" name="phoneNumber" required />
+                  </label>
+                  <label>
+                    Email
+                    <input type="email" name="email" required />
+                  </label>
+                  <label>
+                    Address
+                    <input type="text" name="address" required />
+                  </label>
+                  <label>
+                    Account type
+                    <select name="accountType" required>
+                      <option value="savings">Savings</option>
+                      <option value="current">Current</option>
+                      <option value="salary">Salary</option>
+                    </select>
+                  </label>
+                  <label>
+                    Current balance
+                    <input type="number" name="currentBalance" required />
+                  </label>
+                  <label>
+                    Monthly income
+                    <input type="number" name="monthlyIncome" required />
+                  </label>
+                  <label>
+                    Loan
+                    <select name="loan" required>
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  </label>
+                  <label>
+                    KYC
+                    <select name="KYC" required>
+                      <option value="Verified">Verified</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Rejected">Rejected</option>
+                    </select>
+                  </label>
+                </div>
+                <button type="submit" class="primary-btn">Save customer</button>
+              </form>
+              <div id="customerFeedback" class="feedback"></div>
+            </div>
+
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

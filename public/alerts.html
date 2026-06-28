@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alert Intelligence</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">Alert Intelligence</div>
+          <div>
+            <h1>Alert Intelligence</h1>
+            <p>Grouped customer transaction alerts.</p>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="/" class="topnav-link">Dashboard</a>
+          <a href="/alerts.html" class="topnav-link active">Alerts</a>
+          <a href="/watchlist.html" class="topnav-link">Watchlist</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="dashboard" style="padding-top: 24px;">
+          <div class="dashboard-grid">
+            <div class="panel overview-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Alert dashboard</p>
+                  <h3>Alert intelligence summary</h3>
+                </div>
+              </div>
+              <div class="metric-grid">
+                <article class="metric-card accent-blue">
+                  <span>Total alerts</span>
+                  <strong id="alertSummaryTotal">0</strong>
+                </article>
+                <article class="metric-card accent-amber">
+                  <span>Customers flagged</span>
+                  <strong id="alertSummaryCustomers">0</strong>
+                </article>
+                <article class="metric-card accent-green">
+                  <span>Pending alerts</span>
+                  <strong id="alertSummaryPending">0</strong>
+                </article>
+              </div>
+              <div id="alertSummaryFeedback" class="feedback"></div>
+            </div>
+
+            <div class="panel alert-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Alert intelligence</p>
+                  <h3>Customer-based alert view</h3>
+                </div>
+              </div>
+              <div id="alertPageList" class="alert-list"></div>
+              <div id="alertPageFeedback" class="feedback"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/alert-page.js"></script>
+  </body>
+</html>

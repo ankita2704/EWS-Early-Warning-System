@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watchlist</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">Customer watchlist</div>
+          <div>
+            <h1>Watchlist</h1>
+            <p>Customer portfolio and watchlist overview.</p>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="/" class="topnav-link">Dashboard</a>
+          <a href="/alerts.html" class="topnav-link">Alerts</a>
+          <a href="/watchlist.html" class="topnav-link active">Watchlist</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="dashboard" style="padding-top: 24px;">
+          <div class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Watchlist</p>
+                <h3>Customer watchlist</h3>
+              </div>
+            </div>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Name</th>
+                    <th>Account</th>
+                    <th>Balance</th>
+                    <th>KYC</th>
+                    <th>Risk %</th>
+                  </tr>
+                </thead>
+                <tbody id="watchlistTableBody"></tbody>
+              </table>
+            </div>
+            <div id="watchlistPageFeedback" class="feedback"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/watchlist-page.js"></script>
+  </body>
+</html>

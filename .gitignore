@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+npm-debug.log*
+.DS_Store
+upload/
+*.log
+coverage/
+.vscode/

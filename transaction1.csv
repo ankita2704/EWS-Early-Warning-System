@@ -1,0 +1,2 @@
+transactionId,customerId,accountNumber,transactionType,amount,balance,status,timeStamp,location
+T0061,C006,1234567890,Deposit,700000,60000,success,2026-06-25 10:15:00,Pune
